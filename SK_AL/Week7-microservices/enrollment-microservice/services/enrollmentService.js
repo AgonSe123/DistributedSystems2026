@@ -1,39 +1,36 @@
 const Enrollment = require('../models/Enrollment');
 
-
 async function addEnrollment(body) {
-    
-    //check if studentExist
 
+    // Check if student exists
     const studentRes = await fetch(
         `http://localhost:3000/student/${body.studentId}`
-    )
+    );
 
-    if(!studentRes.ok){
-        throw new Error("Student does not exist");
+    if (!studentRes.ok) {
+        throw new Error('Student does not exist');
     }
 
     const student = await studentRes.json();
 
-
-    //check if course exist
-
+    // Check if course exists
     const courseRes = await fetch(
         `http://localhost:3002/course/${body.courseId}`
-    )
+    );
 
-    if(!courseRes.ok){
-        throw new Error("Course does not exist");
+    if (!courseRes.ok) {
+        throw new Error('Course does not exist');
     }
 
     const course = await courseRes.json();
 
-
-    //add student to course
-    return await Enrollment.create(body);
+    // Add enrollment
+    return await Enrollment.create({
+        studentId: student.id,
+        courseId: course.id
+    });
 }
 
-
 module.exports = {
-   addEnrollment
+    addEnrollment
 };
